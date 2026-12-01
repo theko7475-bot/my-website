@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations - Visit Lesotho</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="main-header">
+    <div class="header-left">
+        <img src="https://flagcdn.com/w320/ls.png" alt="Lesotho Flag" class="flag-logo">
+        <h2>Visit Lesotho</h2>
+    </div>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="menu">
+            <a class="nav-link text-white" href="index.html">Home</a>
+            <a class="nav-link text-white" href="about.html">About</a>
+            <a class="nav-link text-white" href="destinations.html">Destinations</a>
+            <a class="nav-link text-white" href="gallery.html">Gallery</a>
+            <a class="nav-link text-white" href="contact.html">Contact</a>
+            <button class="btn btn-light btn-sm ms-2" onclick="changeMode()">Dark / Light</button>
+        </div>
+    </nav>
+</header>
+<main class="container my-4">
+    <h1>Tourist Destinations</h1>
+    <h2>Filter by Type</h2>
+    <button class="btn btn-secondary" onclick="showAll()">Show All</button>
+    <button class="btn btn-primary" onclick="filterPlace('mountain')">Mountains</button>
+    <button class="btn btn-info" onclick="filterPlace('water')">Water</button>
+    <div class="row mt-3" id="destList">
+        <div class="col-md-6 card mountain"><div class="card-body"><h3>Thaba Bosiu</h3><p>Historical mountain of King Moshoeshoe I.</p></div></div>
+        <div class="col-md-6 card water"><div class="card-body"><h3>Katse Dam</h3><p>Boat tours and fishing.</p></div></div>
+        <div class="col-md-6 card water"><div class="card-body"><h3>Maletsunyane Falls</h3><p>192m waterfall. Abseiling available.</p></div></div>
+        <div class="col-md-6 card mountain"><div class="card-body"><h3>Afriski</h3><p>Skiing in winter. Only ski resort in Lesotho.</p></div></div>
+    </div>
+    <h2 class="mt-4">Accommodation</h2>
+    <ul>
+        <li>Maliba Lodge - Luxury lodge</li>
+        <li>Afriski Mountain Resort - Ski resort</li>
+        <li>Thaba Bosiu Cultural Village - Cultural stay</li>
+    </ul>
+    <h2>Activities</h2>
+    <ol>
+        <li>Pony Trekking</li>
+        <li>Hiking</li>
+        <li>Abseiling</li>
+        <li>Skiing</li>
+    </ol>
+</main>
+<footer class="text-center p-3"><p>Visit Lesotho<br>Email: theko7475@gmail.com<br>tell | +266 5000000</p></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

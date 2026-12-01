@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Visit Lesotho</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="main-header">
+    <div class="header-left">
+        <img src="https://flagcdn.com/w320/ls.png" alt="Lesotho Flag" class="flag-logo">
+        <h2>Visit Lesotho</h2>
+    </div>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="menu">
+            <a class="nav-link text-white" href="index.html">Home</a>
+            <a class="nav-link text-white" href="about.html">About</a>
+            <a class="nav-link text-white" href="destinations.html">Destinations</a>
+            <a class="nav-link text-white" href="gallery.html">Gallery</a>
+            <a class="nav-link text-white" href="contact.html">Contact</a>
+            <button class="btn btn-light btn-sm ms-2" onclick="changeMode()">Dark / Light</button>
+        </div>
+    </nav>
+</header>
+<main class="container my-4">
+    <h1>Contact / Booking Form</h1>
+    <p id="welcomeUser"></p>
+    <form onsubmit="return checkForm()">
+        <label>Full Name:</label>
+        <input type="text" id="fullName" class="form-control" required>
+        <label>Email:</label>
+        <input type="email" id="email" class="form-control" required>
+        <label>Phone:</label>
+        <input type="tel" id="phone" class="form-control" required placeholder="e.g. 50000000">
+        <label>Gender:</label>
+        <select id="gender" class="form-control"><option value="">Select Gender</option><option>Male</option><option>Female</option></select>
+        <label>Date of Visit:</label>
+        <input type="date" id="date" class="form-control" required>
+        <label>Number of People:</label>
+        <input type="number" id="numPeople" class="form-control" min="1" max="20">
+        <label>Message:</label>
+        <textarea id="message" class="form-control"></textarea>
+        <br>
+        <button type="submit" class="btn btn-success">Send Booking</button>
+        <p id="formMessage"></p>
+    </form>
+
+    <h2 class="mt-4">Register Form</h2>
+    <form onsubmit="return checkRegister()">
+        <label>Name:</label>
+        <input type="text" id="regName" class="form-control" required>
+        <label>Email:</label>
+        <input type="email" id="regEmail" class="form-control" required>
+        <label>Password:</label>
+        <input type="password" id="regPass" class="form-control" required>
+        <label>Confirm Password:</label>
+        <input type="password" id="regPass2" class="form-control" required>
+        <br>
+        <button type="submit" class="btn btn-primary">Register</button>
+        <p id="regMessage"></p>
+    </form>
+</main>
+<footer class="text-center p-3"><p>Visit Lesotho - Email: theko7475@gamail.com<br> | Phone: +266 5000 0000</p></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

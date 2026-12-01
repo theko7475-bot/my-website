@@ -1,0 +1,95 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: white;
+    color: black;
+}
+
+.main-header {
+    background-color: #00209F;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.flag-logo {
+    width: 60px;
+    height: 40px;
+    border: 2px solid white;
+    border-radius: 3px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 10px;
+}
+
+nav a:hover {
+    color: yellow;
+    transition: 0.3s;
+}
+
+.hero {
+    background-color: #e8f0ff;
+    border-radius: 10px;
+}
+
+.card {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    background-color: #f0f8ff;
+    transform: scale(1.02);
+}
+
+button {
+    cursor: pointer;
+}
+
+.gallery-thumb {
+    cursor: pointer;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+footer {
+    background-color: #00209F;
+    color: white;
+    margin-top: 20px;
+}
+
+/* Dark Mode */
+.dark-mode {
+    background-color: #222;
+    color: white;
+}
+.dark-mode .card {
+    background-color: #333;
+    color: white;
+}
+.dark-mode .hero {
+    background-color: #444;
+    color: white;
+}
+.dark-mode table {
+    color: white;
+}@media (max-width: 768px) {
+    .my-carousel-img {
+        height: 300px;
+    }
+    h1 {
+        font-size: 24px;
+    }

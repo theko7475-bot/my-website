@@ -1,0 +1,165 @@
+// Visit Lesotho - Simple JavaScript
+
+// 1. Dark / Light Mode
+function changeMode() {
+    var body = document.body;
+    body.classList.toggle("dark-mode");
+}
+
+// 2. Search
+function searchPlace() {
+    var input = document.getElementById("searchBox");
+    if (!input) { return; }
+    var filter = input.value.toUpperCase();
+    var list = document.getElementById("placeList");
+    var cards = list.getElementsByClassName("card");
+    for (var i = 0; i < cards.length; i++) {
+        var title = cards[i].getElementsByTagName("h3")[0];
+        if (title.innerHTML.toUpperCase().indexOf(filter) > -1) {
+            cards[i].parentElement.style.display = "";
+        } else {
+            cards[i].parentElement.style.display = "none";
+        }
+    }
+}
+
+// 3. Filter
+function filterPlace(type) {
+    var cards = document.getElementsByClassName("card");
+    for (var i = 0; i < cards.length; i++) {
+        if (cards[i].className.indexOf(type) > -1) {
+            cards[i].style.display = "";
+        } else {
+            cards[i].style.display = "none";
+        }
+    }
+}
+function showAll() {
+    var cards = document.getElementsByClassName("card");
+    for (var i = 0; i < cards.length; i++) {
+        cards[i].style.display = "";
+    }
+}
+
+// 4. Gallery Next / Previous
+var images = [
+    "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1000",
+    "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1000",
+    "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1000"
+];
+var names = ["Mountains of Lesotho", "Highlands", "Beautiful Valley"];
+var current = 0;
+
+function nextImage() {
+    current = current + 1;
+    if (current >= images.length) { current = 0; }
+    document.getElementById("galleryImage").src = images[current];
+    document.getElementById("imageName").innerHTML = names[current];
+}
+function prevImage() {
+    current = current - 1;
+    if (current < 0) { current = images.length - 1; }
+    document.getElementById("galleryImage").src = images[current];
+    document.getElementById("imageName").innerHTML = names[current];
+}
+
+// 5. Lightbox
+function openLightbox(src) {
+    document.getElementById("lightboxImg").src = src;
+    var myModal = new bootstrap.Modal(document.getElementById("lightboxModal"));
+    myModal.show();
+}
+
+// 6. Booking Calculator
+function calculateCost() {
+    var people = document.getElementById("people").value;
+    var days = document.getElementById("days").value;
+    var total = people * days * 500;
+    document.getElementById("totalCost").innerHTML = "Total Cost: M" + total;
+}
+
+// 7. Shopping Cart
+var cartTotal = 0;
+var cartItems = [];
+function addToCart(name, price) {
+    cartItems.push(name);
+    cartTotal = cartTotal + price;
+    document.getElementById("cartItems").innerHTML = "Items: " + cartItems.join(", ");
+    document.getElementById("cartTotal").innerHTML = "Total: M" + cartTotal;
+    // Save to Local Storage - Advanced Feature 1
+    localStorage.setItem("cart", cartItems.join(", "));
+    localStorage.setItem("cartTotal", cartTotal);
+}
+function clearCart() {
+    cartTotal = 0;
+    cartItems = [];
+    document.getElementById("cartItems").innerHTML = "Cart is empty";
+    document.getElementById("cartTotal").innerHTML = "Total: M0";
+    localStorage.removeItem("cart");
+    localStorage.removeItem("cartTotal");
+}
+
+// 8. Form Validation - Booking
+function checkForm() {
+    var name = document.getElementById("fullName").value;
+    var email = document.getElementById("email").value;
+    var phone = document.getElementById("phone").value;
+    var date = document.getElementById("date").value;
+    if (name == "" || email == "" || phone == "" || date == "") {
+        document.getElementById("formMessage").innerHTML = "Please fill in all required fields.";
+        document.getElementById("formMessage").style.color = "red";
+        return false;
+    }
+    if (phone.length < 8) {
+        document.getElementById("formMessage").innerHTML = "Phone number must be at least 8 numbers.";
+        document.getElementById("formMessage").style.color = "red";
+        return false;
+    }
+    document.getElementById("formMessage").innerHTML = "Thank you " + name + "! Your booking was sent.";
+    document.getElementById("formMessage").style.color = "green";
+    // Save name - Advanced Feature 2: Local Storage
+    localStorage.setItem("username", name);
+    return false;
+}
+
+// 9. Form Validation - Register
+function checkRegister() {
+    var name = document.getElementById("regName").value;
+    var pass = document.getElementById("regPass").value;
+    var pass2 = document.getElementById("regPass2").value;
+    if (name == "" || pass == "") {
+        document.getElementById("regMessage").innerHTML = "Please fill in name and password.";
+        document.getElementById("regMessage").style.color = "red";
+        return false;
+    }
+    if (pass != pass2) {
+        document.getElementById("regMessage").innerHTML = "Passwords do not match.";
+        document.getElementById("regMessage").style.color = "red";
+        return false;
+    }
+    if (pass.length < 6) {
+        document.getElementById("regMessage").innerHTML = "Password must be at least 6 characters.";
+        document.getElementById("regMessage").style.color = "red";
+        return false;
+    }
+    document.getElementById("regMessage").innerHTML = "Welcome " + name + "! You are registered.";
+    document.getElementById("regMessage").style.color = "green";
+    localStorage.setItem("username", name);
+    return false;
+}
+
+// 10. Show saved username on load
+window.onload = function() {
+    var saved = localStorage.getItem("username");
+    var welcome = document.getElementById("welcomeUser");
+    if (saved && welcome) {
+        welcome.innerHTML = "Welcome back, " + saved + "!";
+    }
+    var savedCart = localStorage.getItem("cart");
+    var savedTotal = localStorage.getItem("cartTotal");
+    var cartEl = document.getElementById("cartItems");
+    if (savedCart && cartEl) {
+        cartEl.innerHTML = "Items: " + savedCart;
+        document.getElementById("cartTotal").innerHTML = "Total: M" + savedTotal;
+    }
+};
